@@ -1,8 +1,3 @@
-/**
- * GraphVisualization.jsx
- * Beautiful and functional Wait-for Graph with proper deadlock detection
- */
-
 import { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { Canvas, Node, Edge } from 'reaflow';
@@ -96,10 +91,6 @@ Waiting For: ${tx.waitingFor || 'None'}${deadlockWarning}`);
           <span className="w-3 h-3 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mr-3 animate-pulse"></span>
           Wait-for Graph
         </h2>
-
-        <p className="text-sm text-slate-400 mb-6">
-          Interactive visualization of transaction dependencies. <span className="text-red-400 font-semibold">Red pulsing nodes/edges</span> indicate deadlocks.
-        </p>
 
         {nodes.length > 0 ? (
           <div className="relative w-full h-[550px] bg-slate-950/50 backdrop-blur-sm rounded-xl overflow-hidden border border-slate-700/50 shadow-inner">
@@ -227,31 +218,6 @@ Waiting For: ${tx.waitingFor || 'None'}${deadlockWarning}`);
             </div>
           </div>
         )}
-
-        {/* Enhanced Legend */}
-        <div className="mt-6 p-4 bg-slate-900/50 rounded-xl border border-slate-700/50">
-          <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Transaction States</h3>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-            {Object.entries(STATUS_COLORS).map(([status, color]) => {
-              const glow = STATUS_GLOWS[status];
-              return (
-                <div key={status} className="flex items-center group">
-                  <span
-                    className={`w-4 h-4 rounded-full mr-2 shadow-lg transition-transform group-hover:scale-110 ${status === 'deadlock' ? 'animate-pulse' : ''}`}
-                    style={{
-                      background: `linear-gradient(135deg, ${color} 0%, ${color}dd 100%)`,
-                      boxShadow: `0 0 10px ${glow}`
-                    }}
-                  ></span>
-                  <span className={`text-sm font-medium ${status === 'deadlock' ? 'text-red-300' : 'text-slate-300'}`}>
-                    {status.charAt(0).toUpperCase() + status.slice(1)}
-                    {status === 'deadlock' && ' 🚨'}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </div>
   );

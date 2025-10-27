@@ -153,7 +153,7 @@ export default function App() {
               Wait-for Graph: Data Structure Comparison
             </h1>
             <p className="text-slate-400 mt-2">
-              Real-time performance analysis of Adjacency List, Matrix, and HashMap implementations
+              Performance analysis of Adjacency List, Matrix, and HashMap implementations
             </p>
           </div>
           <div className="flex gap-3">
@@ -559,7 +559,7 @@ export default function App() {
             </div>
           </div>
         )}
-        {/* <div className="min-h-[300px]">
+        {<div className="min-h-[300px]">
           {activeState ? (
             <GraphVisualization
               transactions={activeState.transactions || []}
@@ -571,7 +571,7 @@ export default function App() {
               Initializing visualization...
             </div>
           )}
-        </div> */}
+        </div>}
 
         {/* Footer */}
         <div className="text-center text-slate-500 text-sm py-4">

@@ -49,9 +49,6 @@ export function isCycleDuplicate(existingCycles, newCycle) {
   return false;
 }
 
-/**
- * Get edges that are part of deadlock cycles (for highlighting in visualization)
- */
 export function getDeadlockEdges(cycles, wfg) {
   const deadlockEdges = new Set();
 
@@ -69,9 +66,6 @@ export function getDeadlockEdges(cycles, wfg) {
   });
 }
 
-/**
- * Get node colors based on deadlock involvement
- */
 export function getNodeColors(nodes, cycles) {
   const colors = {};
   const deadlockedNodes = new Set();

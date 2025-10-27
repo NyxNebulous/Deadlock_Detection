@@ -1,3 +1,9 @@
+class ListNode {
+  constructor(value, next = null) {
+    this.value = value;
+    this.next = next;
+  }
+}
 
 export class BaseWFG {
   constructor(name) {
@@ -44,52 +50,90 @@ export class BaseWFG {
   }
 }
 
-export  class AdjacencyListWFG extends BaseWFG {
+export class AdjacencyListWFG extends BaseWFG {
   constructor() {
     super('Adjacency List');
-    this.adjacencyList = {};
+    this.nodes = [];
+  }
+
+  findNode(vertex) {
+    return this.nodes.find(n => n.vertex === vertex);
   }
 
   addEdge(from, to) {
     return this.trackOperation('addEdge', () => {
-      if (!this.adjacencyList[from]) {
-        this.adjacencyList[from] = [];
+      let fromNode = this.findNode(from);
+      if (!fromNode) {
+        fromNode = { vertex: from, head: null };
+        this.nodes.push(fromNode);
       }
-      if (!this.adjacencyList[from].includes(to)) {
-        this.adjacencyList[from].push(to);
+
+      if (!this.hasEdge(from, to, false)) {
+        const newNode = new ListNode(to, fromNode.head);
+        fromNode.head = newNode;
       }
-      if (!this.adjacencyList[to]) {
-        this.adjacencyList[to] = [];
+
+      if (!this.findNode(to)) {
+        this.nodes.push({ vertex: to, head: null });
       }
     });
   }
 
   removeEdge(from, to) {
     return this.trackOperation('removeEdge', () => {
-      if (this.adjacencyList[from]) {
-        this.adjacencyList[from] = this.adjacencyList[from].filter(node => node !== to);
+      const fromNode = this.findNode(from);
+      if (!fromNode || !fromNode.head) return;
+
+      let prev = null;
+      let current = fromNode.head;
+
+      while (current) {
+        if (current.value === to) {
+          if (prev) prev.next = current.next;
+          else fromNode.head = current.next;
+          break;
+        }
+        prev = current;
+        current = current.next;
       }
     });
   }
 
-  hasEdge(from, to) {
-    return this.trackOperation('hasEdge', () => {
-      return this.adjacencyList[from] ? this.adjacencyList[from].includes(to) : false;
-    });
+  hasEdge(from, to, track = true) {
+    const check = () => {
+      const fromNode = this.findNode(from);
+      if (!fromNode) return false;
+      let current = fromNode.head;
+      while (current) {
+        if (current.value === to) return true;
+        current = current.next;
+      }
+      return false;
+    };
+    return track ? this.trackOperation('hasEdge', check) : check();
   }
 
-  getNeighbors(node) {
+  getNeighbors(vertex) {
     return this.trackOperation('getNeighbors', () => {
-      return this.adjacencyList[node] || [];
+      const node = this.findNode(vertex);
+      const neighbors = [];
+      let current = node ? node.head : null;
+      while (current) {
+        neighbors.push(current.value);
+        current = current.next;
+      }
+      return neighbors;
     });
   }
 
   getAllEdges() {
     return this.trackOperation('getAllEdges', () => {
       const edges = [];
-      for (const from in this.adjacencyList) {
-        for (const to of this.adjacencyList[from]) {
-          edges.push({ from, to });
+      for (const n of this.nodes) {
+        let current = n.head;
+        while (current) {
+          edges.push({ from: n.vertex, to: current.value });
+          current = current.next;
         }
       }
       return edges;
@@ -97,20 +141,27 @@ export  class AdjacencyListWFG extends BaseWFG {
   }
 
   getNodes() {
-    return Object.keys(this.adjacencyList);
+    return this.nodes.map(n => n.vertex);
   }
 
   clear() {
-    this.adjacencyList = {};
+    this.nodes = [];
     this.resetMetrics();
   }
 
   estimateMemoryUsage() {
-    const nodes = Object.keys(this.adjacencyList).length;
-    const edges = this.getAllEdges().length;
-    return (nodes * 50) + (edges * 20);
+    let edgeCount = 0;
+    for (const n of this.nodes) {
+      let current = n.head;
+      while (current) {
+        edgeCount++;
+        current = current.next;
+      }
+    }
+    return (this.nodes.length * 50) + (edgeCount * 20);
   }
 }
+
 
 export class AdjacencyMatrixWFG extends BaseWFG {
   constructor(nodes = []) {

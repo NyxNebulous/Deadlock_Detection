@@ -11,6 +11,7 @@ export class BaseWFG {
     this.operationCount = 0;
     this.totalTime = 0;
     this.operations = [];
+    this.currentTime = 0;
   }
 
   trackOperation(operationName, fn) {
@@ -22,7 +23,7 @@ export class BaseWFG {
     this.operationCount++;
     this.totalTime += duration;
     this.operations.push({ name: operationName, duration, timestamp: Date.now() });
-
+    this.currentTime = duration;
     return result;
   }
 
@@ -36,6 +37,7 @@ export class BaseWFG {
       totalTime: this.totalTime,
       avgTime: this.getAverageTime(),
       memoryUsage: this.estimateMemoryUsage(),
+      currentTime: this.currentTime,
     };
   }
 

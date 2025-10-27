@@ -8,7 +8,7 @@ import GraphVisualization from './components/GraphVisualization';
 export default function App() {
   const [isRunning, setIsRunning] = useState(false);
   const [speed, setSpeed] = useState(500);
-  const [numTransactions, setNumTransactions] = useState(6);
+  const [numTransactions, setNumTransactions] = useState(8);
   const [numResources, setNumResources] = useState(4);
   const [showSettings, setShowSettings] = useState(false);
 
@@ -230,9 +230,9 @@ export default function App() {
         <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-6 border border-slate-700/50 shadow-2xl">
           <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400 mb-4 flex items-center">
             <Activity className="mr-3" size={24} />
-            Live Wait-for Graph (Adjacency List)
+            Live Wait-for Graph
           </h2>
-          <div className="grid grid-cols-6 gap-4 min-h-[300px]">
+          <div className="grid grid-cols-8 mt-10 mb-10 gap-4">
             {activeState?.transactions.map((tx) => {
               const isDeadlock = nodeColors[tx.id] === 'red';
               const displayStatus = isDeadlock ? 'deadlock' : tx.status;
@@ -248,7 +248,7 @@ export default function App() {
               return (
                 <div key={tx.id} className="flex flex-col items-center">
                   <div
-                    className={`w-24 h-24 rounded-2xl flex flex-col items-center justify-center font-bold transition-all ${isDeadlock ? 'animate-pulse' : ''
+                    className={`w-19 h-19 rounded-2xl flex flex-col items-center justify-center font-bold transition-all ${isDeadlock ? 'animate-pulse' : ''
                       }`}
                     style={{
                       background: `linear-gradient(135deg, ${color} 0%, ${color}dd 100%)`,
@@ -357,9 +357,7 @@ export default function App() {
           })}
         </div>
 
-        {/* Performance Comparison Charts */}
         <div className="grid grid-cols-2 gap-6">
-          {/* Average Time Comparison */}
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <Clock className="text-emerald-400" size={20} />
@@ -495,9 +493,9 @@ export default function App() {
                 <div className="text-2xl font-bold text-emerald-400">
                   {(() => {
                     const times = [
-                      { name: 'Adjacency List', time: states.adjacencyList.metrics.avgTime },
+                      { name: 'HashMap Sets', time: states.hashMapSets.metrics.avgTime },
                       { name: 'Adjacency Matrix', time: states.adjacencyMatrix.metrics.avgTime },
-                      { name: 'HashMap Sets', time: states.hashMapSets.metrics.avgTime }
+                      { name: 'Adjacency List', time: states.adjacencyList.metrics.avgTime },
                     ];
                     const fastest = times.reduce((min, curr) => curr.time < min.time ? curr : min);
                     return fastest.name;
@@ -506,9 +504,9 @@ export default function App() {
                 <div className="text-xs text-slate-500 mt-1">
                   {(() => {
                     const times = [
-                      { name: 'Adjacency List', time: states.adjacencyList.metrics.avgTime },
+                      { name: 'HashMap Sets', time: states.hashMapSets.metrics.avgTime },
                       { name: 'Adjacency Matrix', time: states.adjacencyMatrix.metrics.avgTime },
-                      { name: 'HashMap Sets', time: states.hashMapSets.metrics.avgTime }
+                      { name: 'Adjacency List', time: states.adjacencyList.metrics.avgTime },
                     ];
                     const fastest = times.reduce((min, curr) => curr.time < min.time ? curr : min);
                     return `${fastest.time.toFixed(4)} ms`;
@@ -521,8 +519,8 @@ export default function App() {
                   {(() => {
                     const memory = [
                       { name: 'Adjacency List', mem: states.adjacencyList.metrics.memoryUsage },
+                      { name: 'HashMap Sets', mem: states.hashMapSets.metrics.memoryUsage },
                       { name: 'Adjacency Matrix', mem: states.adjacencyMatrix.metrics.memoryUsage },
-                      { name: 'HashMap Sets', mem: states.hashMapSets.metrics.memoryUsage }
                     ];
                     const best = memory.reduce((min, curr) => curr.mem < min.mem ? curr : min);
                     return best.name;
